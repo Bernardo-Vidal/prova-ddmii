@@ -5,7 +5,7 @@ import { signOut } from 'firebase/auth'
 import { useNavigation } from '@react-navigation/native'
 import { NativeStackNavigationProp } from '@react-navigation/native-stack'
 import { RootStackParamList } from '../App'
-import { collection, addDoc, onSnapshot, query, where } from 'firebase/firestore'
+import { collection, addDoc, onSnapshot, query, where, deleteDoc, updateDoc } from 'firebase/firestore'
 
 type HomeScreenProp = NativeStackNavigationProp<RootStackParamList, 'Home'>;
 
@@ -51,6 +51,12 @@ export default function Home() {
       console.error(error);
     }
   };
+
+  const deletarTarefa = async () =>{
+    try{
+        await deleteDoc(tarefasCollectionRef, )
+    }
+  }
 
   const deslogar = () => {
     signOut(auth).then(() => {
